@@ -8,7 +8,7 @@ that are local in spacetime and run on real numbers. Work in progress.
 A walker moves at the speed *c* along a line that serves as its clock. What flips at random is whether
 its time runs forward or backward. Its two counters are ordinary probabilities. Read with time as the
 clock, the flip becomes a quarter-turn of the pair of counters, and that quarter-turn is the *i* of the
-Dirac equation: nothing imaginary is put in by hand. Mass is the rate of the flips. The same construction
+Dirac equation. Mass is the rate of the flips. The same construction
 is then carried to three space dimensions on eight real counters, to the electromagnetic field, to two
 walkers and Bell's inequality, and to the vacuum.
 
