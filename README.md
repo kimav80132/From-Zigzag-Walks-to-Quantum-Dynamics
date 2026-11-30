@@ -20,7 +20,7 @@ Read in this order. Each one stands on its own.
 |---|---|
 | ten minutes | `notes/walk_to_dirac_propagator_1plus1.pdf`: seven pages, one space dimension, from the walk to the Dirac propagator. Every step is on real counters, with the usual formula quoted beside it |
 | ten minutes, in the usual notation | `notes/walk_to_dirac_propagator_1plus1_usual_symbols.pdf`: six pages, the same note with its last part written with *i*, as physicists usually read it |
-| an hour | `go_and_come_back_sums_casimir_2026_11_29.pdf`: the companion document, "Go-and-come-back sums: Euler–Maclaurin, zeta and the Casimir energy". The walk applied to one problem from start to finish: the Casimir energy between two walls. Start at Part 2, which restates the walk it needs |
+| an hour | `go_and_come_back_sums_casimir_2026_11_30.pdf`: the companion document, "Go-and-come-back sums: Euler–Maclaurin, zeta and the Casimir energy". The walk applied to one problem from start to finish: the Casimir energy between two walls. Start at Part 2, which restates the walk it needs |
 | an afternoon | `Diffusion and Telegraph(13).md`: the main document, in six parts |
 
 ## What the companion document covers
