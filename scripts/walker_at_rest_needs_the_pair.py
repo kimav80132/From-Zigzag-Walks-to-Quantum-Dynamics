@@ -1,4 +1,4 @@
-"""Exploration, 11 Nov 2026 (not cited in the master): a test of the user's hypothesis that the second list (the twin) need not be posited.
+"""Exploration, 11 Nov 2026 (not cited in the master): a test of the hypothesis that the second list (the twin) need not be posited.
 
 The master's generalization to 3+1 (IV.4a-IV.4c) asks for the SMALLEST set of counters on which "speed c in every direction" and "the right-sign mass
 term" hold, and finds four real counters (one list).  Ask instead for a walker that can STAY AT REST: a state whose flow is zero and stays zero.

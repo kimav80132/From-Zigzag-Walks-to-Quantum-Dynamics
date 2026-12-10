@@ -1,11 +1,11 @@
-"""run_all_checks.py -- run every check script in scripts/ and report.
+"""run_all_checks.py -- run every check script in scripts/ and in its subfolders, and report.
 
 Usage:
     python3 run_all_checks.py            # one script at a time
     python3 run_all_checks.py -j 4       # four at a time (needs about 2 GB of memory per job for the largest scripts)
-    python3 run_all_checks.py NAME ...   # only the scripts whose file name contains one of the given words
+    python3 run_all_checks.py NAME ...   # only the scripts whose path under scripts/ contains one of the given words
 
-Each script runs in its own process, from inside scripts/. A script is CLEAN when it exits with code 0,
+Each script runs in its own process, from inside its own folder. A script is CLEAN when it exits with code 0,
 prints no line starting with FAIL and prints no Traceback. The lines it prints that start with PASS or FAIL
 are counted. A report is written to CHECK_REPORT.md. The exit code is 0 only if every script is clean.
 
@@ -22,7 +22,8 @@ TIMEOUT = 1800  # seconds for one script
 def run(name):
     t0 = time.time()
     try:
-        p = subprocess.run([sys.executable, name], cwd=SCRIPTS, capture_output=True, text=True, timeout=TIMEOUT)
+        folder, base = os.path.split(os.path.join(SCRIPTS, name))
+        p = subprocess.run([sys.executable, base], cwd=folder, capture_output=True, text=True, timeout=TIMEOUT)
         out, code = p.stdout + p.stderr, p.returncode
     except subprocess.TimeoutExpired:
         out, code = "TIMEOUT", -1
@@ -41,9 +42,13 @@ def main():
         jobs = int(args[i + 1])
         del args[i:i + 2]
     names = sorted(f for f in os.listdir(SCRIPTS) if f.endswith(".py"))
+    for folder, _, files in sorted(os.walk(SCRIPTS)):
+        if folder != SCRIPTS:
+            rel = os.path.relpath(folder, SCRIPTS)
+            names += sorted(os.path.join(rel, f).replace(os.sep, "/") for f in files if f.endswith(".py"))
     if args:
         names = [n for n in names if any(a in n for a in args)]
-    print(f"running {len(names)} scripts from scripts/, {jobs} at a time")
+    print(f"running {len(names)} scripts from scripts/ and its subfolders, {jobs} at a time")
     results = []
     with ThreadPoolExecutor(jobs) as ex:
         for r in ex.map(run, names):

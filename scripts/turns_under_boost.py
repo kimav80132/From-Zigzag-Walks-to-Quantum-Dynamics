@@ -4,7 +4,7 @@
    omega^2 - c^2 k^2 = a^2: the turn per unit proper time is the invariant. The column is turned by S = exp(eta A/2) (IV.4c).
 3. Generators (the antisymmetric part of the matrix noise, 3+1): time-space turns A_k (boosts), space-space turns A_j A_k (rotations).
    Under a boost along x, S = exp(eta A_x/2), they mix:  A_z -> cosh A_z + sinh (A_x A_z) ... exactly as (E, B) mix. The set of six is invariant.
-4. The mass turn A_z T (exchange, z-clock) is unchanged by the x-boost (A_x commutes with A_z T): the exchange is the same for every runner,
+4. The mass turn A_z T (exchange, z-clock) is unchanged by the x-boost (and the y-boost, 5; not the z-boost, 5; the flip T with the same factor on both sides is unchanged by all three, 6) (A_x commutes with A_z T): the exchange is the same for every runner,
    which was the universality input of IV.4c. The equation keeps its matrices; what mixes is the generators acting on the state."""
 import sympy as sp
 ok_all = True
@@ -39,4 +39,16 @@ gens = [Ax, Ay, Az, Ax*Ay, Ay*Az, Az*Ax]
 span_ok = all(sp.Matrix.hstack(*[g.reshape(16, 1) for g in gens], conj(G).reshape(16, 1)).rank() == 6 for G in gens)
 ok("3c. every boosted generator stays in the span of the six (3 time-space + 3 space-space turns): the set is closed", span_ok)
 ok("4. the exchange A_z T is unchanged by the x-boost (same flip exchange for every runner: IV.4c's input)", conj(Az*T4) == Az*T4)
+# 5-7 (6 Dec 2026, master v61): the mass under the three boosts
+def boost(Ak):
+    return sp.cosh(eta/2)*sp.eye(4) + sp.sinh(eta/2)*Ak, sp.cosh(eta/2)*sp.eye(4) - sp.sinh(eta/2)*Ak
+simp = lambda M: M.applyfunc(lambda f: sp.simplify(f.rewrite(sp.exp)))
+Sy, Syi = boost(Ay); Sz, Szi = boost(Az)
+ok("5. the exchange A_z T is unchanged by the y-boost too, and NOT by the z-boost: there it becomes cosh(eta) A_z T - sinh(eta) T",
+   simp(Syi*Az*T4*Sy) == Az*T4 and simp(Szi*Az*T4*Sz - ex(sp.cosh(eta)*Az*T4 - sp.sinh(eta)*T4)) == sp.zeros(4) and simp(Szi*Az*T4*Sz) != Az*T4)
+ok("6. the flip T with the same factor on both sides is unchanged by every boost: (c + s A_k) T (c + s A_k) = T for k = x, y, z",
+   all(simp(boost(Ak)[0]*T4*boost(Ak)[0]) == T4 for Ak in (Ax, Ay, Az)))
+ok("7. none of the six turns has a component along T or along A_z T: with either added, the rank goes from 6 to 7",
+   all(sp.Matrix.hstack(*[g.reshape(16, 1) for g in gens], M.reshape(16, 1)).rank() == 7 for M in (T4, Az*T4))
+   and all((g.T*M).trace() == 0 for g in gens for M in (T4, Az*T4)))
 print("ALL PASS" if ok_all else "FAIL"); raise SystemExit(0 if ok_all else 1)

@@ -8,9 +8,11 @@ that are local in spacetime and run on real numbers. Work in progress.
 A walker moves at the speed *c* along a line that serves as its clock. What flips at random is whether
 its time runs forward or backward. Its two counters are ordinary probabilities. Read with time as the
 clock, the flip becomes a quarter-turn of the pair of counters, and that quarter-turn is the *i* of the
-Dirac equation. Mass is the rate of the flips. The same construction
+Dirac equation: nothing imaginary is put in by hand. Mass is the rate of the flips. The same construction
 is then carried to three space dimensions on eight real counters, to the electromagnetic field, to two
-walkers and Bell's inequality, and to the vacuum.
+walkers and Bell's inequality, and to the vacuum. The eight are two rows of four: four counters for time
+running forward and four for time running backward. A boost moves an amount along a row and never changes
+the time sense; the flip moves it from one row to the other.
 
 ## Where to start
 
@@ -21,7 +23,7 @@ Read in this order. Each one stands on its own.
 | ten minutes | `notes/walk_to_dirac_propagator_1plus1.pdf`: seven pages, one space dimension, from the walk to the Dirac propagator. Every step is on real counters, with the usual formula quoted beside it |
 | ten minutes, in the usual notation | `notes/walk_to_dirac_propagator_1plus1_usual_symbols.pdf`: six pages, the same note with its last part written with *i*, as physicists usually read it |
 | an hour | `go_and_come_back_sums_casimir_2026_11_30.pdf`: the companion document, "Go-and-come-back sums: Euler–Maclaurin, zeta and the Casimir energy". The walk applied to one problem from start to finish: the Casimir energy between two walls. Start at Part 2, which restates the walk it needs |
-| an afternoon | `Diffusion and Telegraph(13).md`: the main document, in six parts |
+| an afternoon | `diffusion_and_telegraph_v62.md`: the main document, in six parts (version 62, 9 December 2026) |
 
 ## What the companion document covers
 
@@ -45,7 +47,9 @@ It ends with what is put in and what is not shown.
 - **Part III.** The Dirac equation in one space dimension from a walk whose time sense flips at a real rate;
   its kernels and propagators as sums over zigzag paths; what a measurement is in the walk.
 - **Part IV.** Three space dimensions: the Dirac equation on eight real counters, spin, and the propagators,
-  including Feynman's rule.
+  including Feynman's rule. The counters are named by time sense and by the boost that brings each one in
+  (IV.5a). One thing is put in: the flip sends the forward counter to a counter that no boost makes out of
+  it. The walker at rest, in its two ways, is then a result.
 - **Part V.** The electromagnetic field as a turn of the counters.
 - **Part VI.** Two and many walkers: exclusion, Bell's inequality (the value 2√2, and which of Bell's
   assumptions the walk does not satisfy), the vacuum and its energy, vacuum polarization in one space
@@ -64,33 +68,60 @@ It ends with what is put in and what is not shown.
   space dimension only. References are still being completed.
 - One point is open between the two documents. With the walk's tick kept, the main document (VI.4) and
   the companion document (its section 9) weigh closed walks differently. They agree for a small tick.
-  The companion document states the difference in its section 15; the main document has not yet been
-  changed to match.
+  Both now say so: the main document in VI.4, the companion document in its section 15.
+
+## What is new in version 62 (9 December 2026)
+
+- **The eight counters have new names** (IV.5a, rewritten): forward in time *f*₀, *f*ₓ, *f*ᵧ, *f*ₓᵧ and
+  backward in time *b*₀, *b*ₓ, *b*ᵧ, *b*ₓᵧ. The subscript is the boost that brings the counter in from the
+  starting one. The eight lines, the tick (IV.5c) and the walk as signed paths (IV.5d) are written in these
+  names.
+- **The input of Part IV is restated.** Before: "the walker can rest". Now: the flip sends the forward
+  counter to a counter that no boost makes out of it. Rest follows from it.
+- **No equation of the earlier version changes.** The earlier form, two sets of four counters *u* and *v*
+  with the flip inside each set, is the same system; the link between the two forms is IV.5a (13). The
+  sections that work with *u* and *v* are kept.
+- Numbers that count signed paths depend on the counters the paths are counted in. Those of IV.5d were
+  computed again in the new names; the values of version 61 are given in its closing paragraph.
+
+## Checked in Lean
+
+`lean_walk_core/` holds 791 statements taken from the two documents, each proved in Lean 4 with Mathlib.
+`lean_walk_core/README.md` says what a reader checks, `docs/map.md` lists each statement with its place
+in the documents, and `docs/definitions_ledger.md` lists every definition and how it is tied to the walk.
+
+- Each of the 791 rests only on Lean's three standard axioms. There is no `sorry`.
+- Lean's comparator accepts the proofs against the statements. It was run without its sandbox.
+- A Lean proof shows that a statement follows from the definitions. Whether the statement is the one the
+  text makes, and whether a definition is the right one, are the questions an audit should ask;
+  `docs/definitions_ledger.md` is written for that.
+- Most statements are identities of small matrices, limits and sums. The package does not contain a
+  proof of "quantum mechanics from the walk" as one theorem.
+
+To rebuild: install Lean with `elan`, then in `lean_walk_core/` run `lake exe cache get` and
+`lake build WalkCore WalkStatements`. It needs about 11 GB of disk and access to `cache.mathlib.org`.
 
 ## The checks
 
-`scripts/` holds 121 scripts: those the main document cites by name, and those the companion document
-cited before it was rewritten (its section on real plates still cites four of them). Each one checks
-the statements made at the place where it is cited.
+`scripts/` and its subfolders hold 212 scripts. 206 are cited by name in the two documents. Six more
+are kept: five that an earlier version of one of the documents cited, and
+`scripts/casimir_doc/check_section_7_walk_along_x.py`, the check of its section 7. Each one checks the
+statements made at the place where it is cited.
 
 ```
 python3 run_all_checks.py          # one at a time
-python3 run_all_checks.py -j 4     # four at a time
+python3 run_all_checks.py -j 2     # two at a time
 ```
 
 It needs Python 3 with numpy, scipy, sympy, mpmath and matplotlib (tested with Python 3.13, numpy 2.5,
-scipy 1.18, sympy 1.14, mpmath 1.3, matplotlib 3.11). Each script runs in its own process. A script is clean when it exits with code 0 and prints no line starting with `FAIL`. A
-report is written to `CHECK_REPORT.md`.
+scipy 1.18, sympy 1.14, mpmath 1.3, matplotlib 3.11). Each script runs in its own process, from inside its own folder. A script is clean
+when it exits with code 0 and prints no line starting with `FAIL`. A report is written to
+`CHECK_REPORT.md`. `run_all_checks.py` now runs the subfolders too. The largest script, `feynman_bottom_row.py`, needs 5.5 GB of memory at its peak. With 8 GB, run at
+most two at a time: at three it was stopped for lack of memory.
 
-The last full run, on 25 November 2026, from a fresh copy of this repository: **121 scripts, 121 clean,
-805 PASS lines, 0 FAIL lines.** Eight of the clean scripts print numbers or figures without PASS lines.
-The whole run takes about ten minutes. Its report is in `CHECK_REPORT.md`.
-
-The companion document was rewritten on 29 November 2026. The scripts written for it are in two
-subfolders: twelve in `scripts/casimir_doc/` and two in `scripts/note_2026_11_20/`. `run_all_checks.py`
-does not look in subfolders, so these are run one at a time, for example
-`python3 scripts/casimir_doc/check_draft_2.py`. On 29 November 2026 all fourteen were clean:
-**91 PASS lines, 0 FAIL lines**, in about two minutes. They are not in `CHECK_REPORT.md`.
+The last full run, on 10 December 2026, from a copy of this repository: **212 scripts, 212 clean,
+1461 PASS lines, 0 FAIL lines.** Ten of the clean scripts print numbers or figures without PASS lines.
+The whole run takes about ten minutes at two at a time. Its report is in `CHECK_REPORT.md`.
 
 What a check is, and is not:
 

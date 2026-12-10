@@ -20,7 +20,7 @@ yt = np.array([[0, 0, -1, 0], [0, 0, 0, 1], [1, 0, 0, 0], [0, -1, 0, 0.]])      
 ok("A. exchange symmetric; x-turn and y-turn antisymmetric", np.allclose(exch, exch.T) and np.allclose(xt, -xt.T) and np.allclose(yt, -yt.T))
 ok("A. exchange^2 = 1 (a flip), x-turn^2 = y-turn^2 = -1 (turns), already in the clock",
    np.allclose(exch @ exch, I4) and np.allclose(xt @ xt, -I4) and np.allclose(yt @ yt, -I4))
-# the four lines, symbolically, against the user's system
+# the four lines, symbolically, against the system
 t, x, y, z, c, a = sp.symbols('t x y z c a', real=True)
 P = sp.Matrix([sp.Function('P%d' % k, real=True)(t, x, y, z) for k in range(1, 5)])
 S = lambda M: sp.Matrix(M.astype(int))

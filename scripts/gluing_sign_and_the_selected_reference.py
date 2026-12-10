@@ -52,7 +52,7 @@ ok("   symmetric configurations summed (N = 0..6, permanents) = %.6f%+.6fi vs 1/
    % (Zs.real, Zs.imag, Zs_exact.real, Zs_exact.imag), abs(Zs - Zs_exact) < 1e-3)
 
 # (3) the rest mode: real time vs the Euclidean parameter
-a = 1.0; Hr = np.array([[0, 1j*a], [-1j*a, 0]])        # the user's box at rest, hbar = 1: eigenvalues +-a
+a = 1.0; Hr = np.array([[0, 1j*a], [-1j*a, 0]])        # the box at rest, hbar = 1: eigenvalues +-a
 for Tt in (0.4, 1.3):
     Zt = np.linalg.det(np.eye(2) + sl.expm(-1j*Hr*Tt))
     ok("3a. real time T = %.1f: det(1 + e^{-iHT}) = %.6f%+.6fi = 2 + 2cos(aT) = %.6f (every configuration a phase, none dominates)"
@@ -111,7 +111,7 @@ for k in (0.0, 0.7, 2.0):
 D = np.diag([1.0, 1j])
 worst = 0.0; sector_ok = True
 for k in (0.0, 0.7, 2.0):
-    Mk = np.array([[-c*k, a], [a, c*k]]); hk = np.array([[c*k, 1j*a], [-1j*a, -c*k]])     # h(k)/hbar in the user's box
+    Mk = np.array([[-c*k, a], [a, c*k]]); hk = np.array([[c*k, 1j*a], [-1j*a, -c*k]])     # h(k)/hbar in the box
     worst = max(worst, abs(sl.expm(2.0*Mk) - np.linalg.inv(D) @ sl.expm(-2.0*hk) @ D).max())
     ev, V = np.linalg.eig(Mk); grow = V[:, np.argmax(ev.real)]                            # growing direction of the x-clock matrix
     mapped = D @ grow; e_neg = (hk @ mapped)/np.linalg.norm(mapped)**2                     # is D grow an eigenvector of h with eigenvalue -omega?
